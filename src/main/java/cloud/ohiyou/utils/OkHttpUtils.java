@@ -65,6 +65,8 @@ public final class OkHttpUtils {
 
         return new OkHttpClient.Builder()
                 .dispatcher(new Dispatcher(executor))
+                // hifihi.com 的 _guard/auto.js 风控验证自动处理
+                .addInterceptor(new GuardChallengeInterceptor())
                 .connectTimeout(HifiniConstants.DEFAULT_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .readTimeout(HifiniConstants.DEFAULT_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .writeTimeout(HifiniConstants.DEFAULT_WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
