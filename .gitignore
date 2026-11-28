@@ -111,3 +111,8 @@ fabric.properties
 
 .omc
 
+### 敏感信息（账号 Cookie 等，禁止提交）
+cookies_test
+cookies*.txt
+.env
+
