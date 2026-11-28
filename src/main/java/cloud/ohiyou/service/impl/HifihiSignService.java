@@ -59,6 +59,12 @@ public class HifihiSignService implements ISignService {
 
                 String responseBody = ResponseUtils.readResponse(response);
                 logger.info("HiFiHi 签到响应内容: {}", responseBody);
+
+                // 兜底：若仍返回风控页面等非 JSON 内容，给出明确提示而非抛出 JSON 解析异常
+                if (!responseBody.trim().startsWith("{")) {
+                    logger.warn("HiFiHi 签到接口返回非 JSON 内容，疑似被站点风控拦截: {}", responseBody);
+                    return new SignResultVO(2, "签到接口返回非 JSON 内容，疑似被站点风控拦截");
+                }
                 return JSON.parseObject(responseBody, SignResultVO.class);
             }
         } catch (Exception e) {
